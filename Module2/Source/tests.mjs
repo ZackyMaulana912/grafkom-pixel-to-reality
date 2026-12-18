@@ -5,6 +5,7 @@ import {
   Framebuffer, lineDDA, lineBresenham, edge, triangle, triangleNaive, barycentric, coverage, fillRect,
 } from "./raster.mjs";
 import { makeWorldToScreen, loadPlan, renderPlan, newFramebufferForPlan, legendOf } from "./plan.mjs";
+import { VARIED5 } from "./plan_common.mjs";
 import { pixelStats } from "./metrics.mjs";
 import { asterisk } from "./draw_asterisk.mjs";
 import { sweep, REFS } from "./make_tri_ref.mjs";
@@ -259,6 +260,34 @@ check("legend -- Machado et al. 2009 (published model) gives the same verdict as
     const m = minPair(cols.map(f), labels);
     assert(m.d >= 20, `Machado ${name}: ${m.pair} only ${m.d.toFixed(1)} apart`);
     assert(minPair(BAD.map(f), BAD.map(String)).d < 20, `Machado ${name}: the red/green control should collapse`);
+  }
+});
+
+check("varied palette -- the viewer's 'Warna bervariasi' colours also stay >= 20 apart (page filters and Machado 2009)", () => {
+  const legend = legendOf(loadPlan("myplan.json"), VARIED5);
+  const labels = legend.map((e) => e.label), cols = legend.map((e) => e.rgb);
+  for (const [name, f] of [...Object.entries(views()), ...Object.entries(machadoViews()).map(([k, f]) => [`Machado ${k}`, f])]) {
+    const m = minPair(cols.map(f), labels);
+    assert(m.d >= 20, `${name}: ${m.pair} only ${m.d.toFixed(1)} apart`);
+  }
+  assert(!eq(cols, legendOf(loadPlan("myplan.json")).map((e) => e.rgb)), "varied palette must differ from viridis");
+});
+
+check("myplan -- 3D heights and filled areas: every extruded category has a height, every area is on canvas and in the legend", () => {
+  const plan = loadPlan("myplan.json"), w2s = makeWorldToScreen(plan, 600);
+  const cats = legendOf(plan).map((e) => e.category);
+  for (const c of ["wall", "partition", "cabinet", "statue"])
+    assert(plan.heights_m[c] > 0 && plan.heights_m[c] <= 3.0, `height of ${c}: ${plan.heights_m[c]}`);
+  assert(plan.heights_m.statue === 0.63, "statue height is the 63 cm measured in Module 5");
+  for (const a of plan.areas) {
+    assert(cats.includes(a.category), `${a.id}: category ${a.category} not in legend`);
+    let twiceArea = 0;
+    a.points.forEach(([x0, y0], i) => { const [x1, y1] = a.points[(i + 1) % a.points.length]; twiceArea += x0 * y1 - x1 * y0; });
+    assert(Math.abs(twiceArea) > 1e-9, `${a.id}: zero-area polygon`);
+    for (const p of a.points) {
+      const [x, y] = w2s(p);
+      assert(x >= 0 && y >= 0 && x < 800 && y < 600, `${a.id} point ${p} is off-canvas`);
+    }
   }
 });
 
