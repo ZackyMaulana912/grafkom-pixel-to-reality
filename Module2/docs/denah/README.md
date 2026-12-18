@@ -13,6 +13,7 @@ Diukur dan diceritakan oleh saya sendiri pada 28 Oktober 2026.
 | Sisi masuk | dinding pendek 2 m. Seperempatnya jalan masuk di pojok kiri (sekitar 0,5 m), tiga perempatnya sekat berlubang tempat menaruh vas (sekitar 1,5 m) | **perbandingan** 1/4 dan 3/4, belum diukur dengan meteran |
 | Alas patung | 8 cm × 30 cm, sisi 30 cm sejajar dinding 4 m | ukuran saya |
 | Letak patung | pusat alas 0,8 m dari dinding kiri dan 2,0 m dari sisi masuk | **perkiraan**: "di tengah-tengah lemari". Patung tidak di atas lemari, karena di Modul 1 saya memotretnya sambil mengelilinginya |
+| Tinggi (hanya untuk mode 3D viewer) | dinding sekitar 3 m; lemari dan sekat berlubang sampai plafon (3 m); patung 63 cm | **perkiraan** untuk plafon, lemari, dan sekat (saya sebutkan 18 Desember 2026, belum diukur dengan meteran); tinggi patung dari pengukuran saya di Modul 5 |
 
 ```
             2 m
@@ -35,6 +36,7 @@ Diukur dan diceritakan oleh saya sendiri pada 28 Oktober 2026.
 - Lemari digambar sebagai garis depan lemari ditambah 7 garis pembatas antar pintu.
 - Lantai (siluet) adalah persegi panjang 2 × 4 m. Bentuknya cembung, jadi fan-triangulation di `renderPlan()` sudah benar.
 - Hasilnya 14 polyline dan 20 segmen.
+- `heights_m` dan `areas` (badan lemari dan alas patung) hanya dipakai viewer untuk mode 3D dan warna bervariasi. Denah 2D dan raster saya tidak membacanya.
 
 ## Yang masih kurang
 
