@@ -4,7 +4,8 @@ Writes:
   report/budget.md    -- every by-hand budget number for MY photo set (original
                          resolution, MB and MiB labelled), then Examples E6/E7,
                          the refresh table and the per-file data/ table
-  report/report.html  -- budget table, histograms, naive/correct/diff triptychs,
+  report/report.html  -- the 24 photos I used (4x smaller, linear light),
+                         budget table, histograms, naive/correct/diff triptychs,
                          CVD before/after, banding, aliasing, format tables and
                          policy. Every image is inline (base64 PNG), so the
                          marker opens ONE file and nothing else.
@@ -113,6 +114,39 @@ def figure_file(path: str, caption: str, width: int | None = None) -> str:
     return figure(read_ppm(path), caption, width)
 
 
+def jpeg_uri(img: np.ndarray, quality: int = 85) -> str:
+    """Photos stay JPEG in the page: a PNG of a photo would be several times larger."""
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.fromarray(img, "RGB").save(buf, format="JPEG", quality=quality)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def even(img: np.ndarray) -> np.ndarray:
+    """box_downscale_2x needs even sides (907 x 1612 -> 906 x 1612)."""
+    return img[: img.shape[0] // 2 * 2, : img.shape[1] // 2 * 2]
+
+
+def photo_gallery(p: dict, notes: str = "photos/keterangan.csv") -> str:
+    """The 24 photos I used, shrunk 4x in linear light with my own box_downscale_2x,
+    each captioned with what it shows and its own disk-vs-memory ratio."""
+    with open(notes, newline="", encoding="utf-8") as f:
+        what = {r["filename"]: r["keterangan"] for r in csv.DictReader(f)}
+    out = []
+    for name, disk in p["disk"].items():
+        stem = os.path.splitext(name)[0]
+        path = f"data/{stem}.ppm"
+        if not os.path.exists(path):
+            out.append(f'<p class="missing">belum ada: {html.escape(path)} (jalankan make data)</p>')
+            continue
+        thumb = box_downscale_2x(even(box_downscale_2x(even(read_ppm(path)), True)), True)
+        cap = (f"{stem}: {what.get(name, '(tanpa keterangan)')}. "
+               f"Di disk {disk / B.MB:.2f} MB, setelah dibuka {p['bpf'] / disk:.2f}x lebih besar.")
+        out.append(f'<figure><img class="photo" src="{jpeg_uri(thumb)}" alt="{html.escape(cap)}" '
+                   f'style="width:{thumb.shape[1]}px"><figcaption>{html.escape(cap)}</figcaption></figure>')
+    return "".join(out)
+
+
 def inline_md(text: str) -> str:
     t = html.escape(text)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -183,7 +217,7 @@ def build_html() -> None:
            "table{border-collapse:collapse;margin:.6rem 0;font-size:13px} "
            "th,td{border:1px solid #d6dde3;padding:.3rem .5rem;text-align:left;vertical-align:top} "
            "th{background:#eef3f7} pre{background:#f3f6f9;padding:1rem;overflow-x:auto;font-size:12px} "
-           ".missing{color:#b42318;font-weight:600}")
+           ".missing{color:#b42318;font-weight:600} img.photo{image-rendering:auto}")
     s = [f"<!doctype html><html lang=id><meta charset=utf-8>"
          f"<meta name=viewport content='width=device-width,initial-scale=1'>"
          f"<title>Laporan Modul 1</title><style>{css}</style>",
@@ -192,8 +226,16 @@ def build_html() -> None:
          "(4536 x 8064). Semua angka dan gambar di halaman ini dibuat ulang oleh "
          "<code>make report</code>.</p>"]
 
+    budget = photo_budget()
+    s.append(f"<h2>Foto subjek: {budget['n']} foto yang dipakai</h2>")
+    s.append("<p>Urut sesuai waktu pengambilan, mengelilingi patung. Yang tampil di sini adalah versi kerja "
+             "907 x 1612 (sudah sRGB, tanpa metadata dan lokasi GPS) yang diperkecil lagi 4x di cahaya linear "
+             "dengan <code>box_downscale_2x</code> buatan sendiri. Foto asli 4536 x 8064 tidak masuk repo. "
+             "Empat foto lain tidak dipakai karena blur (<code>photos/excluded.txt</code>).</p>")
+    s.append(photo_gallery(budget))
+
     s.append("<h2>1. Budget memori dan bandwidth (resolusi asli)</h2>")
-    s.append(html_table(budget_rows(photo_budget())))
+    s.append(html_table(budget_rows(budget)))
     s.append("<details><summary>Contoh E6/E7, refresh rate, dan isi data/</summary>"
              f"<pre>{html.escape(canonical_text())}</pre></details>")
 
