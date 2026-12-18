@@ -34,6 +34,16 @@
     { "id": "entrance_arrow_head", "category": "entrance", "closed": false,
       "points": [[0.15,-0.12],[0.25,-0.02],[0.35,-0.12]] }
   ],
+  "heights_m": {
+    "wall": 3.0, "partition": 3.0, "cabinet": 3.0, "statue": 0.63,
+    "note": "For the viewer's 3D mode only. Ceiling about 3 m and the cabinet and the vase partition reach the ceiling: told by me on 18 Dec 2026, not tape-measured. Statue height 63 cm is the one I measured in Module 5. The 2D plan does not use these numbers."
+  },
+  "areas": [
+    { "id": "cabinet_body", "category": "cabinet",
+      "points": [[1.6,0],[2,0],[2,4],[1.6,4]] },
+    { "id": "statue_body", "category": "statue",
+      "points": [[0.76,1.85],[0.84,1.85],[0.84,2.15],[0.76,2.15]] }
+  ],
   "silhouette": {
     "id": "room_floor", "category": "wall",
     "points": [[0,0],[2,0],[2,4],[0,4]]
