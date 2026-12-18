@@ -20,7 +20,7 @@ passed so the total `edge(A,B,C) > 0`; "inside" = all three edge functions
 cd Module2/Source            # in this repo the module's code/Module2 lives here
 nvm use                      # Node version from .nvmrc (22.23.4)
 npm ci                       # exact three from package-lock.json (the only package)
-npm test                     # -> ALL CHECKS PASSED (25 ok, 0 fail)
+npm test                     # -> ALL CHECKS PASSED (27 ok, 0 fail)
 npm run square               # the Fully Worked Example
 npm run bug                  # diagnose-and-fix: shared-edge cracks/doubles
 npm run plan                 # MY floor plan (myplan.json), from scratch -> out/plan_scratch.ppm
@@ -69,7 +69,12 @@ leave `Source/`. `three` is loaded from a CDN in `web/index.html`, pinned to
 - **reference raster** -- `draw_square` fill is byte-identical to
   `ref/square_fill_ref.ppm` (regenerated on first run; commit it).
 
-Added in this repo (25 checks in total, none of the 10 above loosened):
+Added in this repo (27 checks in total, none of the 10 above loosened):
+
+- **viewer modes (18 Dec)** -- the "Warna bervariasi" palette (`VARIED5`) keeps all 5 categories >= 20 apart
+  under the page's CVD filters and Machado 2009 (my first palette failed: orange and teal 10.4 apart in
+  grayscale); `myplan.json` has a height for every extruded category (statue 0.63 m) and every filled area
+  is on the canvas and in the legend.
 
 - **lines** -- the 8 reflections of `(0,0)->(9,4)` keep start, end, 8-connectivity and stay within 0.5 px;
   the 24-spoke asterisk reaches R +/- 1 px.
@@ -134,6 +139,7 @@ since 1 Nov the `serve` package is replaced by `serve.mjs`).
 | Clean copy reproduction | see `../docs/laporan/laporan-modul2.md`, section 8 | 2026-10-28 | same |
 | audit, clean local clone of `58658ae` | `npm test` **25 ok, 0 fail**; `square`, `bug` and `plan` print the numbers in `../README.md`; `bench` 0.038 / 25.3 ms at 1x and 0.163 / 25.2 ms at 10x (README: 0.04 / 25.3 and 0.17 / 25.2); `npm run png` rebuilds every README PNG byte-identical; the viewer page on GitHub Pages answers 200 | 2026-11-04 | Node 22.23.4, same Mac |
 | fresh clone from GitHub after the audit (commit `d60cd71`) | `npm ci` (0 vulnerabilities), `npm test` **25 ok, 0 fail**; `square`, `bug`, `plan`, `bench` and `png` run, `git status` clean; GitHub Pages serves `web/index.html`, `viewer.mjs`, `cvd.css`, `plan_common.mjs` and `myplan.json` identical to the clone | 2026-11-08 | Node 22.23.4, same Mac |
+| viewer modes "Warna bervariasi" and "Mode 3D (putar)" (18 Dec) | `npm test` **27 ok, 0 fail**; `npm run plan` byte-identical to before; the default 2D Export PPM byte-identical before/after the change and after leaving 3D (headless Chromium via Playwright 1.64.1, local `serve.mjs`); 3D camera presets, drag, auto-rotate and see-through walls render with no console error; Export disabled in 3D; `?plan=../pusaka_plan.json` (no heights) keeps 3D off and says why on the page | 2026-12-18 | same Mac, Node 22.23.4 (`nvm use`); `npm test` also 27 ok under Node 20.20.2 and 26.0.0 |
 | GitHub Pages (`https://zackymaulana912.github.io/grafkom-pixel-to-reality/Module2/Source/web/`) | every file 200 with the right type (`.mjs` as `text/javascript`, `cvd.css`, `myplan.json`, three.js from jsDelivr); 0 console errors (only the browser's own `/favicon.ico` 404); 5 legend rows; each of the 4 toggles changes the picture and switching it back restores it exactly; Export PPM byte-identical to the local export (479929/480000 vs from-scratch) | 2026-10-28 | Chrome 156.0.8078.48 headless, ANGLE Metal, Apple M5 |
 | Fresh clone from GitHub (commit `cceae00`) | `npm ci` 0 vulnerabilities, `npm test` 22 ok; every regenerated image and reference identical to the 33 committed ones; viewer export from the clone identical to the working copy (479929/480000 vs from-scratch) | 2026-10-28 | same |
 
