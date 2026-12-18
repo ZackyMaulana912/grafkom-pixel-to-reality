@@ -132,8 +132,14 @@ document.getElementById("home").addEventListener("click", () => {
   controls.update();
 });
 
-document.getElementById("wire").addEventListener("click", () => {
-  model?.traverse((c) => { if (c.isMesh) c.material.wireframe = !c.material.wireframe; });
+// One switch, SET on every mesh. The starter flipped `wireframe` once per mesh, but all
+// meshes share one material: my model has 6 OBJ groups (6 meshes), so 6 flips cancelled
+// out and the button did nothing (the 1-mesh temple hid this).
+let wireframe = false;
+document.getElementById("wire").addEventListener("click", (e) => {
+  wireframe = !wireframe;
+  model?.traverse((c) => { if (c.isMesh) c.material.wireframe = wireframe; });
+  e.currentTarget.setAttribute("aria-pressed", String(wireframe));
 });
 
 /** Read the framebuffer back (bottom row first) and save it as a top-first P6 PPM. */
