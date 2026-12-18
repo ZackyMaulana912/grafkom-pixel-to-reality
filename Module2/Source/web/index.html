@@ -22,10 +22,17 @@
   label.toggle { display: flex; gap: .4rem; align-items: center; margin-top: .8rem; font-size: .85rem; }
   .hint { font-size: .75rem; color: #999; margin-top: .6rem; }
   button { font: inherit; padding: .3rem .6rem; margin-top: .6rem; }
+  .views { margin-top: .6rem; font-size: .85rem; }
+  .views button { margin: .3rem .3rem 0 0; }
+  #legend { max-width: 320px; }
+  canvas { touch-action: none; }
 </style>
 <!-- Three.js from a CDN (works from GitHub Pages). Pin the version. -->
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
 </script>
 <!-- SVG colour-vision-deficiency simulation filters. The numbers are colorjack.com's "ColorMatrix"
      Channel Mixer values (archived 2008-12-18), not a Vienot/Brettel model; cvd_check.mjs also checks
@@ -66,6 +73,20 @@
     <label class="toggle"><input type="checkbox" id="cvd2" /> Simulasi protanopia</label>
     <label class="toggle"><input type="checkbox" id="gray" /> Grayscale</label>
     <label class="toggle"><input type="checkbox" id="fill" checked /> Isi lantai</label>
+    <label class="toggle"><input type="checkbox" id="varied" /> Warna bervariasi</label>
+    <label class="toggle"><input type="checkbox" id="mode3d" /> Mode 3D (putar)</label>
+    <p class="hint" id="note3d"></p>
+    <div id="controls3d" hidden>
+      <div class="views">
+        Lihat dari:
+        <button id="v-kiri">Kiri</button><button id="v-depan">Depan</button><button id="v-kanan">Kanan</button><button id="v-atas">Atas</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="spin" /> Putar otomatis</label>
+      <label class="toggle"><input type="checkbox" id="seethru" checked /> Dinding tembus pandang</label>
+      <p class="hint">Seret untuk memutar, scroll atau cubit untuk zoom, klik kanan atau dua jari untuk menggeser.
+        Tinggi dinding, lemari, dan sekat 3 m (perkiraan, belum diukur dengan meteran); patung 63 cm (diukur di Modul 5).
+        Patung digambar sebagai kotak batas alasnya. Export PPM hanya untuk tampilan 2D.</p>
+    </div>
     <button id="export">Export PPM</button>
     <p class="hint">Legenda memakai ramp <b>viridis</b> (kecerahannya bertingkat),
       <b>label</b> teks, dan <b>bentuk marker</b> yang berbeda per kategori, supaya
