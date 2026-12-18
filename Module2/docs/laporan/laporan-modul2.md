@@ -279,6 +279,12 @@ Sisanya memang tidak dibuat ulang otomatis:
 
 Satu perbedaan kecil dengan transkrip di atas: server baru mengirim file `.mjs` sebagai `text/javascript`, bukan `application/javascript`. Keduanya diterima browser untuk module script, dan `text/javascript` adalah tipe yang sama dengan yang dipakai GitHub Pages. Detailnya ada di `docs/catatan/fase0-setup.md`.
 
+**Pembaruan 18 Desember 2026: dua mode tambahan di viewer.** Setelah demo, saya diminta membuat denah bisa dilihat dari kanan dan kiri, dengan warna yang lebih bervariasi. Saya menambahkan dua pilihan di halaman:
+- **Warna bervariasi:** palet kedua dengan kecerahan tetap bertingkat. Palet pertama saya gagal di test buta warna (oranye dan teal hanya berjarak 10,4 di grayscale), jadi saya ganti sampai jarak terkecilnya 41,6.
+- **Mode 3D (putar):** dinding, sekat, dan lemari 3 m (perkiraan saya, belum diukur), patung 63 cm dari Modul 5, dengan kamera perspektif yang bisa diputar dan tombol Kiri/Depan/Kanan/Atas.
+
+Tampilan awal tetap denah 2D, dan Export PPM-nya identik byte demi byte sebelum dan sesudah perubahan, jadi semua angka perbandingan di laporan ini tetap berlaku. `npm test` sekarang 27 ok.
+
 **Dibuka sendiri:** Safari 27.0.1 di Mac yang sama. Denah dan legenda tampil, dan keempat toggle bekerja (diperiksa dengan mata).
 
 **Belum diuji:** GPU lain, Windows, dan Linux.
