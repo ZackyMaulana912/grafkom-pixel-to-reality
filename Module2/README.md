@@ -12,7 +12,7 @@ Halaman WebGL: **https://zackymaulana912.github.io/grafkom-pixel-to-reality/Modu
 cd Module2/Source
 nvm use          # Node 22.23.4 dari .nvmrc
 npm ci
-npm test         # ALL CHECKS PASSED (25 ok, 0 fail)
+npm test         # ALL CHECKS PASSED (27 ok, 0 fail)
 npm run plan     # denah saya, from scratch -> out/plan_scratch.ppm
 npm run serve    # buka http://127.0.0.1:4173/web/
 ```
@@ -64,6 +64,18 @@ Setiap jari-jari berakhir paling jauh 0,364 pixel dari radius 110, dan setiap pi
 | ![](docs/img/legend_normal.png) | ![](docs/img/legend_deuter.png) | ![](docs/img/legend_protan.png) | ![](docs/img/legend_gray.png) |
 
 Jarak warna terkecil antar kategori: 36,9 (deuteranopia), 46,4 (protanopia), dan 69,3 (grayscale), semuanya di atas ambang 20 dari Modul 1. Warna dari screenshot browser cocok dengan hitungan Node paling banyak selisih 1 kode.
+
+### Mode tambahan di viewer: warna bervariasi dan 3D yang bisa diputar
+
+Ditambahkan 18 Desember 2026 setelah masukan saat demo: denah perlu bisa dilihat dari kanan dan kiri, dan warnanya perlu lebih bervariasi supaya bendanya lebih kelihatan.
+
+| Warna bervariasi (2D) | Mode 3D, tampilan awal | Mode 3D, dari kanan |
+|---|---|---|
+| ![](docs/img/viewer_varied.png) | ![](docs/img/viewer_3d.png) | ![](docs/img/viewer_3d_kanan.png) |
+
+- **Warna bervariasi:** setiap kategori punya warna yang jelas berbeda (patung oranye, lemari coklat, dinding abu tua, sekat teal, jalan masuk kuning), lantai diberi warna hangat, dan badan lemari serta alas patung ikut diisi. Kecerahannya tetap bertingkat, jadi kelimanya masih terpisah minimal 20 di simulasi buta warna dan grayscale. Ini dicek oleh test baru, yang gagal pada palet pertama saya karena oranye dan teal hampir sama terangnya di grayscale (10,4).
+- **Mode 3D (putar):** dinding, sekat, dan lemari diangkat setinggi 3 m, dan patung 63 cm. Tampilannya bisa diputar dengan mouse atau jari, ada tombol Kiri, Depan, Kanan, dan Atas, serta pilihan putar otomatis dan dinding tembus pandang. Tinggi 3 m adalah perkiraan saya (belum diukur dengan meteran). Tinggi patung berasal dari pengukuran di Modul 5, dan patungnya digambar sebagai kotak batas alasnya.
+- **Tampilan awal tidak berubah:** denah 2D tetap yang dibandingkan dengan raster saya. Export PPM sebelum dan sesudah perubahan identik byte demi byte di Chrome headless yang sama, dan perbandingannya tetap 479929/480000 identik. Export hanya tersedia di tampilan 2D.
 
 ### Forward vs backward (prediksi di-commit lebih dulu)
 
